@@ -1,0 +1,115 @@
+-- =====================================================
+-- SQL SALES ANALYSIS PROJECT
+-- =====================================================
+
+-- Q1. Total Revenue
+SELECT SUM(quantity * price) AS total_revenue
+FROM sales;
+
+-- Q2. Total Orders
+SELECT COUNT(order_id) AS total_orders
+FROM sales;
+
+-- Q3. Total Customers
+SELECT COUNT(DISTINCT customer_id) AS total_customers
+FROM sales;
+
+-- Q4. Revenue by Category
+SELECT category,
+       SUM(quantity * price) AS revenue
+FROM sales
+GROUP BY category;
+
+-- Q5. Top Selling Products
+SELECT product_name,
+       SUM(quantity) AS total_quantity
+FROM sales
+GROUP BY product_name
+ORDER BY total_quantity DESC;
+
+-- Q6. Top Customers by Revenue
+SELECT customer_name,
+       SUM(quantity * price) AS revenue
+FROM sales
+GROUP BY customer_name
+ORDER BY revenue DESC;
+
+-- Q7. Revenue by City
+SELECT city,
+       SUM(quantity * price) AS revenue
+FROM sales
+GROUP BY city
+ORDER BY revenue DESC;
+
+-- Q8. Monthly Sales Trend
+SELECT MONTH(order_date) AS month,
+       SUM(quantity * price) AS revenue
+FROM sales
+GROUP BY MONTH(order_date)
+ORDER BY month;
+
+-- Q9. Average Order Value
+SELECT AVG(quantity * price) AS avg_order_value
+FROM sales;
+
+-- Q10. Highest Revenue Product
+SELECT product_name,
+       SUM(quantity * price) AS revenue
+FROM sales
+GROUP BY product_name
+ORDER BY revenue DESC
+LIMIT 1;
+
+-- =====================================================
+-- INTERMEDIATE SQL QUERIES
+-- =====================================================
+
+-- Q11. Cities with Revenue Greater Than 50,000
+SELECT city,
+       SUM(quantity * price) AS revenue
+FROM sales
+GROUP BY city
+HAVING revenue > 50000;
+
+-- Q12. Product Price Classification
+SELECT product_name,
+       price,
+       CASE
+           WHEN price > 10000 THEN 'Expensive'
+           ELSE 'Affordable'
+       END AS product_type
+FROM sales;
+
+-- Q13. Revenue by City using CTE
+WITH revenue_cte AS (
+    SELECT city,
+           SUM(quantity * price) AS revenue
+    FROM sales
+    GROUP BY city
+)
+SELECT *
+FROM revenue_cte
+ORDER BY revenue DESC;
+
+-- =====================================================
+-- WINDOW FUNCTION QUERIES
+-- =====================================================
+
+-- Q14. Rank Products by Revenue
+SELECT product_name,
+       SUM(quantity * price) AS revenue,
+       RANK() OVER(ORDER BY SUM(quantity * price) DESC) AS product_rank
+FROM sales
+GROUP BY product_name;
+
+-- Q15. Revenue Percentage Contribution by Product
+SELECT product_name,
+       SUM(quantity * price) AS revenue,
+       ROUND(
+           SUM(quantity * price) * 100.0 /
+           SUM(SUM(quantity * price)) OVER (),
+           2
+       ) AS revenue_percentage
+FROM sales
+GROUP BY product_name
+ORDER BY revenue DESC;

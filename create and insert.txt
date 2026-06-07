@@ -1,0 +1,35 @@
+-- Create Database
+CREATE DATABASE sales_project;
+
+-- Use Database
+USE sales_project;
+
+-- Create Sales Table
+CREATE TABLE sales (
+    order_id INT,
+    order_date DATE,
+    customer_id INT,
+    customer_name VARCHAR(50),
+    product_id INT,
+    product_name VARCHAR(50),
+    category VARCHAR(50),
+    quantity INT,
+    price DECIMAL(10,2),
+    city VARCHAR(50)
+);
+
+-- Insert Sample Data
+INSERT INTO sales VALUES
+(1,'2025-01-05',101,'Rahul',201,'Laptop','Electronics',1,50000,'Chennai'),
+(2,'2025-01-06',102,'Priya',202,'Mobile','Electronics',2,20000,'Bangalore'),
+(3,'2025-01-07',103,'Arun',203,'Shoes','Fashion',3,1500,'Chennai'),
+(4,'2025-01-08',101,'Rahul',204,'Watch','Accessories',1,3000,'Mumbai'),
+(5,'2025-01-09',104,'Meena',202,'Mobile','Electronics',1,20000,'Delhi'),
+(6,'2025-02-01',105,'Karthik',205,'T-Shirt','Fashion',4,800,'Chennai'),
+(7,'2025-02-03',102,'Priya',201,'Laptop','Electronics',1,50000,'Bangalore'),
+(8,'2025-02-05',106,'Vijay',206,'Headphones','Electronics',2,2500,'Hyderabad'),
+(9,'2025-02-07',103,'Arun',205,'T-Shirt','Fashion',2,800,'Chennai'),
+(10,'2025-02-10',107,'Anitha',204,'Watch','Accessories',1,3000,'Mumbai');
+
+-- Verify Data
+SELECT * FROM sales;
